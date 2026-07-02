@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Community Store</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">Community Store</div>
+    <div class="topbar-right">
+      <a href="/admin.html" class="admin-nav" id="adminLink" style="display:none;">Admin panel</a>
+      <span class="mini-tag" id="tagChip">&hellip;</span>
+      <button class="signout" id="signoutBtn">Sign out</button>
+    </div>
+  </div>
+
+  <div class="dash-wrap">
+    <h1 id="welcomeName">Welcome</h1>
+    <p class="welcome-sub" id="welcomeSub">Loading your account&hellip;</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="store">Store</button>
+      <button class="tab-btn" data-tab="orders">My orders</button>
+      <button class="tab-btn" data-tab="notices">Notices</button>
+    </div>
+
+    <!-- STORE -->
+    <div class="tab-panel active" id="tab-store">
+      <div class="dash-body">
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="cart-panel">
+          <h3>Your cart</h3>
+          <div id="cartItems"><p class="cart-empty">Nothing added yet.</p></div>
+          <div class="cart-total" id="cartTotal" style="display:none;">
+            <span>Total</span><span id="cartTotalAmount">₹0</span>
+          </div>
+          <button class="btn" id="checkoutBtn" disabled>Place order</button>
+          <div class="alert error" id="cartError"></div>
+          <div class="alert success" id="cartSuccess"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="tab-panel" id="tab-orders">
+      <div id="ordersList"><p class="cart-empty">Loading your orders&hellip;</p></div>
+    </div>
+
+    <!-- NOTICES -->
+    <div class="tab-panel" id="tab-notices">
+      <div id="noticesList"><p class="cart-empty">Loading notices&hellip;</p></div>
+    </div>
+  </div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Community Store</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">Community Store <span style="color: var(--brass); font-size:0.8rem; font-weight:600;">/ Admin</span></div>
+    <div class="topbar-right">
+      <a href="/dashboard.html" class="admin-nav">&larr; Back to store</a>
+      <button class="signout" id="signoutBtn">Sign out</button>
+    </div>
+  </div>
+
+  <div class="dash-wrap">
+    <h1>Admin panel</h1>
+    <p class="welcome-sub" id="gate">Checking permissions&hellip;</p>
+
+    <div id="adminContent" style="display:none;">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="products">Products</button>
+        <button class="tab-btn" data-tab="orders">Orders</button>
+        <button class="tab-btn" data-tab="residents">Residents</button>
+        <button class="tab-btn" data-tab="notices">Notices</button>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="tab-panel active" id="tab-products">
+        <p class="section-title">Add a product</p>
+        <form class="inline-form" id="productForm">
+          <div class="field">
+            <label for="pName">Name</label>
+            <input type="text" id="pName" required>
+          </div>
+          <div class="field">
+            <label for="pPrice">Price (₹)</label>
+            <input type="number" id="pPrice" min="0" step="0.01" required>
+          </div>
+          <div class="field">
+            <label for="pUnit">Unit</label>
+            <input type="text" id="pUnit" placeholder="e.g. bottle" required>
+          </div>
+          <div class="field" style="flex-basis:100%;">
+            <label for="pImage">Image URL (optional)</label>
+            <input type="url" id="pImage" placeholder="https://...">
+          </div>
+          <button type="submit" class="btn">Add product</button>
+        </form>
+        <div class="alert error" id="productError"></div>
+
+        <table class="admin-table">
+          <thead><tr><th></th><th>Name</th><th>Price</th><th>Unit</th><th>Status</th><th></th></tr></thead>
+          <tbody id="productsTable"></tbody>
+        </table>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="tab-panel" id="tab-orders">
+        <p class="section-title">All orders</p>
+        <div id="adminOrdersList"><p class="cart-empty">Loading&hellip;</p></div>
+      </div>
+
+      <!-- RESIDENTS -->
+      <div class="tab-panel" id="tab-residents">
+        <p class="section-title">Resident directory</p>
+        <table class="admin-table">
+          <thead><tr><th>Block</th><th>Room</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th></tr></thead>
+          <tbody id="residentsTable"></tbody>
+        </table>
+      </div>
+
+      <!-- NOTICES -->
+      <div class="tab-panel" id="tab-notices">
+        <p class="section-title">Post a notice</p>
+        <form class="inline-form" id="noticeForm">
+          <div class="field">
+            <label for="nTitle">Title</label>
+            <input type="text" id="nTitle" required>
+          </div>
+          <div class="field">
+            <label for="nBlock">Block</label>
+            <select id="nBlock">
+              <option value="">All blocks</option>
+              <option value="A">Block A</option>
+              <option value="B">Block B</option>
+              <option value="C">Block C</option>
+              <option value="D">Block D</option>
+            </select>
+          </div>
+          <div class="field" style="flex-basis:100%;">
+            <label for="nBody">Message</label>
+            <input type="text" id="nBody" required>
+          </div>
+          <button type="submit" class="btn">Post notice</button>
+        </form>
+        <div class="alert error" id="noticeError"></div>
+
+        <div id="adminNoticesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

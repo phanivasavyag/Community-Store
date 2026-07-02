@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create account — Community Store</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="split">
+    <div class="split-hero">
+      <a href="/" class="brand" style="text-decoration:none;">Community Store</a>
+      <div class="hero-copy">
+        <h1>Claim your<br>door tag.</h1>
+        <p>Every account is tied to one Block and Room, so your order always goes to the right door.</p>
+        <div class="key-tag">
+          <span class="hole"></span>
+          <div>
+            <div class="id" id="tagPreview">?&ndash;???</div>
+            <div class="label">Your resident tag</div>
+          </div>
+        </div>
+      </div>
+      <div style="z-index:1; color: var(--sage); font-size: 0.85rem;">Blocks A&ndash;D &middot; Rooms 100&ndash;110</div>
+    </div>
+
+    <div class="split-form">
+      <div class="card">
+        <h2>Create your account</h2>
+        <p class="sub">One account per Block + Room.</p>
+
+        <div class="alert error" id="errorBox"></div>
+        <div class="alert success" id="successBox"></div>
+
+        <form id="signupForm" novalidate>
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="block">Block</label>
+              <select id="block" name="block" required>
+                <option value="" disabled selected>Select block</option>
+                <option value="A">Block A</option>
+                <option value="B">Block B</option>
+                <option value="C">Block C</option>
+                <option value="D">Block D</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="room">Room</label>
+              <select id="room" name="room" required>
+                <option value="" disabled selected>Select room</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone (optional)</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" minlength="8" required>
+          </div>
+
+          <button type="submit" class="btn" id="submitBtn">Create account</button>
+        </form>
+
+        <p class="foot-note">Already registered? <a href="/login.html"><button type="button" class="btn-link">Sign in</button></a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/signup.js"></script>
+</body>
+</html>

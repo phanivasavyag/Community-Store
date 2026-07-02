@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — Community Store</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="split">
+    <div class="split-hero">
+      <a href="/" class="brand" style="text-decoration:none;">Community Store</a>
+      <div class="hero-copy">
+        <h1>Welcome<br>back.</h1>
+        <p>Sign in to reorder your essentials and track past orders.</p>
+      </div>
+      <div style="z-index:1; color: var(--sage); font-size: 0.85rem;">Blocks A&ndash;D &middot; Rooms 100&ndash;110</div>
+    </div>
+
+    <div class="split-form">
+      <div class="card">
+        <h2>Sign in</h2>
+        <p class="sub">Use the email and password from signup.</p>
+
+        <div class="alert error" id="errorBox"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+          </div>
+
+          <button type="submit" class="btn" id="submitBtn">Sign in</button>
+        </form>
+
+        <p class="foot-note">No account yet? <a href="/signup.html"><button type="button" class="btn-link">Create one</button></a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>
